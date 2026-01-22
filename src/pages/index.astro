@@ -1,16 +1,68 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro"; // À créer (copie le HTML nav)
+import Hero from "../components/Hero.astro"; // À créer (copie le HTML hero)
+import Services from "../components/Services.astro";
+import Projects from "../components/Projects.astro"; // À créer comme Services.astro mais avec projects.json
+import Footer from "../components/Footer.astro"; // À créer (copie le HTML footer)
 
+// Import React Components
+import StudioConfigurator from "../components/react/StudioConfigurator.jsx";
+import Simulator from "../components/react/Simulator.jsx";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Loune.dev | Digitalisation & Web Design">
+	<nav
+		class="fixed w-full z-50 top-0 bg-darkBg/80 backdrop-blur-xl border-b border-white/5"
+	>
+		<div
+			class="container mx-auto px-6 py-4 flex justify-between items-center"
+		>
+			<a href="#" class="text-2xl font-bold font-mono">LOUNE.DEV</a>
+			<a
+				href="#contact"
+				class="px-6 py-2 rounded border border-white/10 hover:border-neonCoral text-sm font-bold"
+				>Contact</a
+			>
+		</div>
+	</nav>
+
+	<main>
+		<section class="pt-32 pb-20 container mx-auto px-6">
+			<h1 class="text-5xl md:text-7xl font-bold mb-6">
+				Digitalisez votre activité <br />
+				<span class="text-neonCoral">simplement.</span>
+			</h1>
+			<p class="text-xl text-textMuted max-w-lg">
+				Je crée votre site et j'organise votre gestion interne.
+			</p>
+		</section>
+
+		<section
+			id="studio-express"
+			class="py-24 bg-darkBg border-y border-white/5"
+		>
+			<div class="container mx-auto px-6">
+				<h2 class="text-4xl font-bold mb-12">Studio Express</h2>
+				<StudioConfigurator client:load />
+			</div>
+		</section>
+
+		<section id="services" class="py-24 bg-darkSurface">
+			<div class="container mx-auto px-6">
+				<h2 class="text-3xl font-bold mb-12">Solutions</h2>
+				<Services />
+			</div>
+		</section>
+
+		<section id="simulator" class="py-24 bg-darkBg">
+			<div class="container mx-auto px-6">
+				<Simulator client:visible />
+			</div>
+		</section>
+	</main>
+
+	<footer class="py-10 text-center text-textMuted border-t border-white/10">
+		<p>© 2026 Loune.dev - Martinique</p>
+	</footer>
+</Layout>

@@ -1,0 +1,46 @@
+---
+import servicesData from "../data/services.json";
+---
+
+<div class="grid md:grid-cols-3 gap-6">
+    {
+        servicesData.map((service) => (
+            <div
+                class={`glass-dark p-8 rounded-2xl group relative overflow-hidden ${service.features ? "md:row-span-2 bg-black border-white/10" : ""}`}
+            >
+                {/* Glow Effect if features exist (Notion card) */}
+                {service.features && (
+                    <div class="absolute inset-0 bg-gradient-to-br from-neonPurple/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                )}
+
+                <div class="relative z-10">
+                    <div
+                        class={`w-12 h-12 rounded bg-white/10 flex items-center justify-center text-2xl mb-4 text-${service.color === "neonPurple" ? "neonPurple" : "white"}`}
+                    >
+                        <i class={service.icon} />
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-2">{service.title}</h3>
+                    <p class="text-textMuted">{service.description}</p>
+
+                    {service.cta && (
+                        <span class="inline-block mt-4 text-sm font-bold text-neonPurple border-b border-neonPurple pb-1 cursor-pointer">
+                            {service.cta}
+                        </span>
+                    )}
+
+                    {service.features && (
+                        <ul class="mt-6 space-y-3 text-sm font-mono text-gray-300">
+                            {service.features.map((f) => (
+                                <li class="flex items-center gap-2">
+                                    <i class="fa-solid fa-check text-neonGreen" />{" "}
+                                    {f}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </div>
+        ))
+    }
+</div>

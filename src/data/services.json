@@ -1,0 +1,42 @@
+[
+    {
+        "title": "Site 100% Personnalisé",
+        "icon": "fa-solid fa-code",
+        "description": "Back-end + Front-end sur mesure. Idéal pour besoins complexes.",
+        "cta": "Remplir le cahier des charges",
+        "color": "neonPurple"
+    },
+    {
+        "title": "Portfolio",
+        "icon": "fa-solid fa-image",
+        "description": "Vitrine + Mini Back-office pour gérer vos réalisations.",
+        "cta": null,
+        "color": "pink"
+    },
+    {
+        "title": "CRM & Organisation",
+        "icon": "fa-brands fa-notion",
+        "description": "Configuration de votre 'Second Cerveau'. Centralisez clients, projets et factures.",
+        "cta": null,
+        "color": "white",
+        "features": [
+            "CRM Client",
+            "Automatisations",
+            "Tableaux de bord"
+        ]
+    },
+    {
+        "title": "Site Événement",
+        "icon": "fa-solid fa-champagne-glasses",
+        "description": "Mariage, Baptême. Page unique.",
+        "cta": null,
+        "color": "yellow"
+    },
+    {
+        "title": "Maintenance",
+        "icon": "fa-solid fa-screwdriver-wrench",
+        "description": "Mises à jour, Intégration SumUp, Sécurité.",
+        "cta": null,
+        "color": "green"
+    }
+]

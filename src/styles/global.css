@@ -1,0 +1,64 @@
+/* src/styles/global.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Configuration de base */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: #0B0F19;
+        color: #F8FAFC;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* Composants personnalisés */
+@layer components {
+
+    /* Glassmorphism */
+    .glass-dark {
+        /* On utilise CSS standard pour la couleur rgba pour éviter l'erreur d'espaces */
+        background-color: rgba(21, 27, 43, 0.6);
+        @apply backdrop-blur-md border border-white/5 shadow-lg transition-all duration-300;
+    }
+
+    .glass-dark:hover {
+        @apply border-neonCoral/30;
+        /* Même chose pour l'ombre complexe, on utilise CSS standard */
+        box-shadow: 0 0 20px rgba(255, 107, 107, 0.1);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #0B0F19;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #FF6B6B;
+    }
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}

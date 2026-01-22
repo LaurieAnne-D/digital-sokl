@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Kasa",
+        "type": "App Immobilière (React)",
+        "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        "title": "Tour Cycliste",
+        "type": "Event Live",
+        "image": "https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+    },
+    {
+        "title": "Menu Maker",
+        "type": "Outil Gestion de Projet",
+        "image": "https://images.unsplash.com/photo-1556155092-490a1ba16284?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+    }
+]

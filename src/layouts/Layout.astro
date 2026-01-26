@@ -1,5 +1,4 @@
 ---
-// Layout.astro (Le code JS "Server-side" s'écrit entre les tirets)
 import "../styles/global.css";
 
 interface Props {
@@ -13,18 +12,14 @@ const { title } = Astro.props;
 <html lang="fr" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
-        <meta
-            name="description"
-            content="Loune.dev - Digitalisation & Web Design Martinique"
-        />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <meta name="generator" content={Astro.generator} />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title}</title>
+        <meta name="description" content="Loune.dev | Architecture Digitale" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@300;400;500;700&display=swap"
             rel="stylesheet"
         />
 
@@ -32,27 +27,11 @@ const { title } = Astro.props;
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         />
-
-        <title>{title}</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     </head>
     <body
-        class="font-sans antialiased text-textMain selection:bg-neonCoral selection:text-white"
+        class="font-mono antialiased bg-grid bg-paper selection:bg-acid selection:text-ink"
     >
         <slot />
-        <script>
-            // Script global pour l'animation Reveal au scroll
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting)
-                            entry.target.classList.add("active");
-                    });
-                },
-                { threshold: 0.1 },
-            );
-            document
-                .querySelectorAll(".reveal")
-                .forEach((el) => observer.observe(el));
-        </script>
     </body>
 </html>

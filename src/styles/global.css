@@ -1,64 +1,165 @@
-/* src/styles/global.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Configuration de base */
-@layer base {
-    html {
-        scroll-behavior: smooth;
-        background-color: #0B0F19;
-        color: #F8FAFC;
-    }
-
-    body {
-        overflow-x: hidden;
-    }
+body {
+    background-color: #F2F0E9;
+    color: #1A1A1A;
 }
 
-/* Composants personnalisés */
-@layer components {
+.bg-grid {
+    background-size: 40px 40px;
+}
 
-    /* Glassmorphism */
-    .glass-dark {
-        /* On utilise CSS standard pour la couleur rgba pour éviter l'erreur d'espaces */
-        background-color: rgba(21, 27, 43, 0.6);
-        @apply backdrop-blur-md border border-white/5 shadow-lg transition-all duration-300;
-    }
+/* Utilitaires de bordures strictes */
+.border-ink {
+    border: 1px solid #1A1A1A;
+}
 
-    .glass-dark:hover {
-        @apply border-neonCoral/30;
-        /* Même chose pour l'ombre complexe, on utilise CSS standard */
-        box-shadow: 0 0 20px rgba(255, 107, 107, 0.1);
-    }
+.border-b-ink {
+    border-bottom: 1px solid #1A1A1A;
+}
 
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-        width: 8px;
-    }
+.border-r-ink {
+    border-right: 1px solid #1A1A1A;
+}
 
-    ::-webkit-scrollbar-track {
-        background: #0B0F19;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background: #334155;
-        border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        background: #FF6B6B;
-    }
+.border-t-ink {
+    border-top: 1px solid #1A1A1A;
 }
 
 /* Animations */
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
 }
 
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Animations Studio Preview */
+.anim-btn-scale:hover {
+    transform: scale(1.05);
+}
+
+.anim-btn-slide:hover {
+    transform: translateX(5px);
+}
+
+.anim-scroll-fade {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.anim-scroll-slide {
+    animation: slideUp 1s ease-out forwards;
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #1A1A1A;
+    border-radius: 3px;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+/* Custom Inputs */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    background: #1A1A1A;
+    cursor: pointer;
+    margin-top: -7px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 2px;
+    background: #1A1A1A;
+}
+
+input[type="text"],
+select {
+    background: transparent;
+    border-bottom: 1px solid #1A1A1A;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    padding: 8px 0;
+    width: 100%;
+    outline: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-bottom-color: #E05D3A;
+}
+
+/* Animation Keyframes specific for the Hero Build */
+.part {
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-container:hover .part {
+    transform: translate(0, 0) rotate(0) !important;
+    opacity: 1 !important;
 }

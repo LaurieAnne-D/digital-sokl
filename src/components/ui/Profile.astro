@@ -1,0 +1,112 @@
+<section id="projets" class="py-24 bg-darkSurface">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-12 text-center">
+            Profil Hybride & Réalisations
+        </h2>
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+            <div class="glass-dark p-8 rounded-2xl reveal">
+                <div class="relative h-[300px] w-full">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+                <p
+                    class="text-center text-xs text-textMuted mt-4 font-mono tracking-widest"
+                >
+                    TECH + HUMAIN
+                </p>
+            </div>
+
+            <div class="reveal delay-100">
+                <span
+                    class="text-neonCoral font-bold uppercase tracking-widest text-xs mb-2 block font-mono"
+                    >Qui suis-je ?</span
+                >
+                <h2 class="text-4xl mb-4 font-bold">Laurie-Anne Doré</h2>
+                <h3 class="text-xl text-white/80 mb-6">
+                    Ex-Manager Deliveroo & Développeuse Front-End
+                </h3>
+
+                <div class="prose text-textMuted mb-8 leading-relaxed">
+                    <p class="mb-4">
+                        J'ai géré des crises opérationnelles et formé des
+                        équipes. Je sais ce que "Service Client" et "Efficacité"
+                        signifient concrètement.
+                    </p>
+                    <p>
+                        Aujourd'hui, j'utilise le code pour construire des
+                        outils, pas juste des pages web. Je suis le pont entre
+                        votre besoin business et la solution technique.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a
+                        href="CV-LD-2024.pdf"
+                        target="_blank"
+                        class="text-white border-b border-white hover:text-neonCoral hover:border-neonCoral transition-colors font-bold pb-1"
+                        >Voir mon CV</a
+                    >
+                    <a
+                        href="https://github.com/LaurieAnne-D"
+                        target="_blank"
+                        class="text-white border-b border-white hover:text-neonCoral hover:border-neonCoral transition-colors font-bold pb-1"
+                        >GitHub</a
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // @ts-ignore
+    const ctx = document.getElementById("skillsChart").getContext("2d");
+
+    // Configuration Chart.js
+    // @ts-ignore
+    if (typeof Chart !== "undefined") {
+        // @ts-ignore
+        Chart.defaults.color = "#94A3B8";
+        // @ts-ignore
+        Chart.defaults.borderColor = "rgba(255,255,255,0.1)";
+
+        // @ts-ignore
+        new Chart(ctx, {
+            type: "radar",
+            data: {
+                labels: [
+                    "Front-End",
+                    "Gestion",
+                    "Customer Care",
+                    "UI Design",
+                    "Organisation",
+                ],
+                datasets: [
+                    {
+                        label: "Niveau",
+                        data: [90, 85, 95, 80, 100],
+                        backgroundColor: "rgba(255, 107, 107, 0.2)", // Neon Coral Transparent
+                        borderColor: "#FF6B6B",
+                        pointBackgroundColor: "#0B0F19",
+                        pointBorderColor: "#FF6B6B",
+                        borderWidth: 2,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: "rgba(255,255,255,0.05)" },
+                        grid: { color: "rgba(255,255,255,0.05)" },
+                        ticks: { display: false, backdropColor: "transparent" },
+                        pointLabels: {
+                            font: { family: "'Space Grotesk', monospace" },
+                        },
+                    },
+                },
+                plugins: { legend: { display: false } },
+            },
+        });
+    }
+</script>

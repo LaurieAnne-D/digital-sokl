@@ -1,35 +1,39 @@
 /** @type {import('tailwindcss').Config} */
 export default {
     content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-    darkMode: 'class',
     theme: {
         extend: {
             colors: {
-                darkBg: '#0B0F19',
-                darkSurface: '#151B2B',
-                neonCoral: '#FF6B6B',
-                neonPurple: '#8B5CF6',
-                neonGreen: '#10B981',
-                textMain: '#F8FAFC',
-                textMuted: '#94A3B8',
+                paper: '#F2F0E9',      // Fond Sable
+                ink: '#1A1A1A',        // Noir Charbon
+                acid: '#CCFF00',       // Vert Acide
+                terracotta: '#E05D3A'  // Accent
             },
             fontFamily: {
-                sans: ['Outfit', 'sans-serif'],
-                mono: ['Space Grotesk', 'monospace'],
+                serif: ['DM Serif Display', 'serif'],
+                mono: ['JetBrains Mono', 'monospace'],
             },
-            boxShadow: {
-                'neon': '0 0 20px -5px rgba(255, 107, 107, 0.4)',
+            backgroundImage: {
+                'grid-pattern': "linear-gradient(to right, rgba(26,26,26,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(26,26,26,0.05) 1px, transparent 1px)"
             },
             animation: {
-                'float': 'float 6s ease-in-out infinite',
+                'float-1': 'float1 6s ease-in-out infinite',
+                'float-2': 'float2 7s ease-in-out infinite',
+                'float-3': 'float3 5s ease-in-out infinite',
+                'assemble': 'assemble 4s cubic-bezier(0.16, 1, 0.3, 1) infinite',
             },
             keyframes: {
-                float: {
-                    '0%, 100%': { transform: 'translateY(0)' },
-                    '50%': { transform: 'translateY(-20px)' },
+                float1: { '0%, 100%': { transform: 'translateY(0) rotate(0deg)' }, '50%': { transform: 'translateY(-10px) rotate(2deg)' } },
+                float2: { '0%, 100%': { transform: 'translateY(0) rotate(0deg)' }, '50%': { transform: 'translateY(10px) rotate(-2deg)' } },
+                float3: { '0%, 100%': { transform: 'translateY(0) rotate(0deg)' }, '50%': { transform: 'translateY(-5px) rotate(1deg)' } },
+                assemble: {
+                    '0%': { transform: 'translate(var(--tx), var(--ty)) rotate(var(--r))', opacity: '0' },
+                    '10%': { opacity: '1' },
+                    '40%, 80%': { transform: 'translate(0, 0) rotate(0)', opacity: '1' }, // Stay in place
+                    '100%': { transform: 'translate(0, 0) rotate(0)', opacity: '1' } // Loop handles reset
                 }
             }
-        },
+        }
     },
     plugins: [],
 }

@@ -1,0 +1,152 @@
+<section id="projects" class="py-24 bg-ink text-white">
+    <div class="container mx-auto px-6 border-x border-gray-800">
+        <h2 class="font-serif text-4xl mb-12">Projets Réalisés.</h2>
+
+        <div id="project-list" class="space-y-0 border-t border-gray-800 mb-24">
+            <div
+                class="group border-b border-gray-800 py-8 flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-gray-900 transition-colors cursor-pointer px-4"
+            >
+                <div>
+                    <span class="text-acid font-mono text-xs mb-2 block"
+                        >01 / ÉVÈNEMENT</span
+                    >
+                    <h3
+                        class="text-3xl font-serif group-hover:pl-4 transition-all duration-300"
+                    >
+                        Tour Cycliste Junior
+                    </h3>
+                </div>
+                <div
+                    class="mt-4 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                    <span
+                        class="text-xs font-mono border border-white px-3 py-1 rounded-full"
+                        >Voir le cas</span
+                    >
+                </div>
+            </div>
+            <div
+                class="group border-b border-gray-800 py-8 flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-gray-900 transition-colors cursor-pointer px-4"
+            >
+                <div>
+                    <span class="text-terracotta font-mono text-xs mb-2 block"
+                        >02 / CULTURE</span
+                    >
+                    <h3
+                        class="text-3xl font-serif group-hover:pl-4 transition-all duration-300"
+                    >
+                        Martinique Patrimoine
+                    </h3>
+                </div>
+                <div
+                    class="mt-4 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                    <span
+                        class="text-xs font-mono border border-white px-3 py-1 rounded-full"
+                        >Voir le cas</span
+                    >
+                </div>
+            </div>
+            <div
+                class="group border-b border-gray-800 py-8 flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-gray-900 transition-colors cursor-pointer px-4"
+            >
+                <div>
+                    <span class="text-acid font-mono text-xs mb-2 block"
+                        >03 / MARIAGE</span
+                    >
+                    <h3
+                        class="text-3xl font-serif group-hover:pl-4 transition-all duration-300"
+                    >
+                        A&B Wedding
+                    </h3>
+                </div>
+                <div
+                    class="mt-4 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                    <span
+                        class="text-xs font-mono border border-white px-3 py-1 rounded-full"
+                        >Voir le cas</span
+                    >
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="grid md:grid-cols-2 gap-12 items-center pt-12 border-t border-gray-800"
+        >
+            <div class="h-[300px] w-full relative">
+                <canvas id="skillsChart"></canvas>
+            </div>
+            <div>
+                <span
+                    class="text-acid font-bold uppercase tracking-widest text-xs mb-2 block"
+                    >Profil Hybride</span
+                >
+                <h2 class="text-4xl font-serif mb-4">Laurie-Anne Doré</h2>
+                <p class="text-lg text-white mb-6 font-mono">
+                    Ex-Manager Deliveroo & Développeuse Front-End.
+                </p>
+                <p class="text-gray-400 mb-8 text-sm leading-relaxed font-mono">
+                    J'ai géré des crises opérationnelles et formé des équipes.
+                    Je sais ce que "Service Client" et "Efficacité" signifient
+                    concrètement. Je suis le pont entre votre besoin business et
+                    la solution technique.
+                </p>
+                <a
+                    href="CV_2025.pdf"
+                    class="text-white border-b border-white pb-1 font-bold hover:text-acid hover:border-acid transition-colors"
+                    >Voir CV complet</a
+                >
+            </div>
+        </div>
+    </div>
+</section>
+
+<script is:inline>
+    // --- CHART JS ---
+    // Make sure Chart is loaded (it is in Layout)
+    document.addEventListener("DOMContentLoaded", () => {
+        const ctx = document.getElementById("skillsChart").getContext("2d");
+        if (typeof Chart !== "undefined" && ctx) {
+            Chart.defaults.color = "#888";
+            Chart.defaults.borderColor = "#333";
+            new Chart(ctx, {
+                type: "radar",
+                data: {
+                    labels: [
+                        "Front-End",
+                        "Gestion",
+                        "Service Client",
+                        "Design",
+                        "Organisation",
+                    ],
+                    datasets: [
+                        {
+                            label: "Compétence",
+                            data: [90, 85, 95, 80, 100],
+                            backgroundColor: "rgba(204, 255, 0, 0.2)",
+                            borderColor: "#CCFF00",
+                            pointBackgroundColor: "#1A1A1A",
+                            borderWidth: 2,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            ticks: { display: false },
+                            grid: { color: "#333" },
+                            pointLabels: {
+                                color: "white",
+                                font: { family: "JetBrains Mono" },
+                            },
+                        },
+                    },
+                    plugins: { legend: { display: false } },
+                },
+            });
+        }
+    });
+</script>

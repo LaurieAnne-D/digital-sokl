@@ -1,0 +1,95 @@
+<section id="simulator" class="py-24 border-b-ink bg-white">
+    <div class="container mx-auto px-6 border-x-ink">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="font-serif text-4xl mb-6">
+                    Estimez votre potentiel.
+                </h2>
+                <p class="font-mono text-sm text-gray-600 mb-8">
+                    Déplacez les curseurs pour voir ce que l'organisation vous
+                    rapporte.
+                </p>
+
+                <div class="space-y-8">
+                    <div>
+                        <div
+                            class="flex justify-between font-mono text-xs mb-2 font-bold"
+                        >
+                            <label>HEURES PERDUES / SEMAINE</label>
+                            <span
+                                class="bg-acid px-2 border-ink"
+                                id="hours-display">5h</span
+                            >
+                        </div>
+                        <input
+                            type="range"
+                            min="1"
+                            max="20"
+                            value="5"
+                            id="hours-input"
+                            class="w-full"
+                        />
+                    </div>
+                    <div>
+                        <div
+                            class="flex justify-between font-mono text-xs mb-2 font-bold"
+                        >
+                            <label>TAUX HORAIRE (€)</label>
+                            <span
+                                class="bg-acid px-2 border-ink"
+                                id="rate-display">40€</span
+                            >
+                        </div>
+                        <input
+                            type="range"
+                            min="20"
+                            max="150"
+                            value="40"
+                            id="rate-input"
+                            class="w-full"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="bg-paper p-12 border-ink text-center shadow-[8px_8px_0px_0px_#1A1A1A]"
+            >
+                <span class="font-mono text-xs text-gray-500 uppercase"
+                    >Gain Annuel Potentiel</span
+                >
+                <div
+                    class="font-serif text-6xl text-ink my-4"
+                    id="result-money"
+                >
+                    10 400€
+                </div>
+                <span class="font-mono text-xs text-terracotta font-bold"
+                    >Soit <span id="result-time">260</span> heures libérées.</span
+                >
+            </div>
+        </div>
+    </div>
+</section>
+
+<script is:inline>
+    // --- ROI CALCULATOR ---
+    const hInput = document.getElementById("hours-input");
+    const rInput = document.getElementById("rate-input");
+
+    function calcROI() {
+        const h = hInput.value;
+        const r = rInput.value;
+        document.getElementById("hours-display").innerText = h + "h";
+        document.getElementById("rate-display").innerText = r + "€";
+
+        const yearly = (h * 52 * r).toLocaleString("fr-FR");
+        document.getElementById("result-money").innerText = yearly + "€";
+        document.getElementById("result-time").innerText = h * 52;
+    }
+
+    if (hInput && rInput) {
+        hInput.addEventListener("input", calcROI);
+        rInput.addEventListener("input", calcROI);
+    }
+</script>

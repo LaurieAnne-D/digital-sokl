@@ -1,37 +1,212 @@
-<section id="labo" class="py-24 border-b-ink">
+<section id="labo" class="py-24 border-b-ink bg-white">
     <div class="container mx-auto px-6 border-x-ink">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div>
+        <div class="mb-12">
+            <span
+                class="text-xs font-bold uppercase bg-acid px-2 py-1 mb-4 inline-block"
+                >Le Labo</span
+            >
+            <h2 class="font-serif text-4xl">Expérimentations UI.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 1. Magnetic Button -->
+            <div
+                class="border border-ink p-8 flex flex-col items-center justify-center min-h-[250px] group hover:bg-paper transition-colors relative overflow-hidden"
+            >
                 <span
-                    class="text-xs font-bold uppercase bg-acid px-2 py-1 mb-4 inline-block"
-                    >Le Labo</span
+                    class="absolute top-4 left-4 text-[10px] font-mono text-gray-400"
+                    >01. INTERACTION</span
                 >
-                <h2 class="font-serif text-4xl mb-6">Expérimentations.</h2>
-                <p class="font-mono text-sm text-gray-600 mb-8">
-                    Je ne fais pas que des sites, je crée des interactions.
-                    Voici quelques exemples de composants UI modernes.
-                </p>
-                <div class="flex gap-4">
-                    <button
-                        class="px-6 py-3 border-ink font-bold hover:bg-ink hover:text-white transition-all shadow-[4px_4px_0px_0px_#CCFF00]"
-                    >
-                        Hover Me
-                    </button>
+                <button
+                    class="bg-ink text-white px-8 py-4 font-bold uppercase tracking-widest hover:scale-110 hover:shadow-[8px_8px_0px_0px_#CCFF00] transition-all duration-300"
+                >
+                    Survolez moi
+                </button>
+            </div>
+
+            <!-- 2. Orbit Loader (Fixed) -->
+            <div
+                class="border border-ink p-8 flex flex-col items-center justify-center min-h-[250px] group hover:bg-paper transition-colors relative"
+            >
+                <span
+                    class="absolute top-4 left-4 text-[10px] font-mono text-gray-400"
+                    >02. LOADER</span
+                >
+                <div class="relative w-16 h-16">
                     <div
-                        class="w-12 h-12 border-2 border-ink border-t-transparent rounded-full animate-spin"
+                        class="absolute inset-0 border-4 border-gray-200 rounded-full"
+                    >
+                    </div>
+                    <div
+                        class="absolute inset-0 border-4 border-terracotta border-t-transparent rounded-full animate-spin"
+                    >
+                    </div>
+                    <div
+                        class="absolute inset-4 border-4 border-ink border-b-transparent rounded-full animate-[spin_2s_linear_infinite_reverse]"
                     >
                     </div>
                 </div>
             </div>
-            <div class="bg-ink p-8 text-white font-mono text-xs">
-                <p class="mb-2 text-acid">// CAPACITÉS TECHNIQUES</p>
-                <ul class="space-y-2">
-                    <li>> React / Astro.js</li>
-                    <li>> Tailwind CSS</li>
-                    <li>> Animations SVG</li>
-                    <li>> Intégrations API (Notion, Stripe)</li>
-                </ul>
+
+            <!-- 3. Pulse Network -->
+            <div
+                class="border border-ink p-8 flex flex-col items-center justify-center min-h-[250px] group hover:bg-paper transition-colors relative overflow-hidden bg-ink"
+            >
+                <span
+                    class="absolute top-4 left-4 text-[10px] font-mono text-white/50"
+                    >03. NETWORK</span
+                >
+                <div class="relative flex items-center justify-center">
+                    <div
+                        class="absolute w-32 h-32 border border-acid/20 rounded-full animate-[ping_3s_linear_infinite]"
+                    >
+                    </div>
+                    <div
+                        class="absolute w-24 h-24 border border-acid/40 rounded-full animate-[ping_3s_linear_infinite_0.5s]"
+                    >
+                    </div>
+                    <div
+                        class="w-4 h-4 bg-acid rounded-full relative z-10 shadow-[0_0_20px_#CCFF00]"
+                    >
+                    </div>
+                    <!-- Nodes -->
+                    <div
+                        class="absolute w-2 h-2 bg-white rounded-full -top-12 -right-8 animate-pulse"
+                    >
+                    </div>
+                    <div
+                        class="absolute w-2 h-2 bg-white rounded-full bottom-10 -left-10 animate-pulse delay-75"
+                    >
+                    </div>
+                    <!-- Lines -->
+                    <div
+                        class="absolute w-20 h-[1px] bg-gradient-to-r from-acid to-transparent -rotate-45 -top-4 left-2"
+                    >
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Data Stream -->
+            <div
+                class="border border-ink p-4 flex flex-col items-center justify-center min-h-[250px] group hover:bg-paper transition-colors relative overflow-hidden"
+            >
+                <span
+                    class="absolute top-4 left-4 text-[10px] font-mono text-gray-400"
+                    >04. FLUX</span
+                >
+                <div
+                    class="w-full space-y-2 opacity-50 font-mono text-[10px] text-green-600 overflow-hidden h-32 relative"
+                >
+                    <div class="animate-[translateY_5s_linear_infinite]">
+                        <p>> connecting to server...</p>
+                        <p>> bypassing firewall...</p>
+                        <p>> extracting assets...</p>
+                        <p>> optimizing images...</p>
+                        <p>> deploying to production...</p>
+                        <p>> success (200 OK)</p>
+                        <p>> connecting to server...</p>
+                        <p>> bypassing firewall...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Interactive Switch -->
+            <div
+                id="switch-card"
+                class="border border-ink p-8 flex flex-col items-center justify-center min-h-[250px] group relative transition-colors duration-500 bg-white"
+            >
+                <span
+                    class="absolute top-4 left-4 text-[10px] font-mono text-gray-400"
+                    >05. SWITCH</span
+                >
+
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input
+                        type="checkbox"
+                        class="sr-only peer"
+                        onchange="toggleTheme(this)"
+                    />
+                    <div
+                        class="w-24 h-12 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-12 peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-10 after:w-10 after:transition-all peer-checked:bg-ink"
+                    >
+                    </div>
+                    <span
+                        class="ml-3 text-sm font-medium text-gray-900 absolute left-3 pointer-events-none transition-opacity opacity-100 peer-checked:opacity-0"
+                        >☀️</span
+                    >
+                    <span
+                        class="ml-3 text-sm font-medium text-white absolute right-3 pointer-events-none transition-opacity opacity-0 peer-checked:opacity-100"
+                        >🌙</span
+                    >
+                </label>
+
+                <p
+                    id="switch-text"
+                    class="mt-6 font-mono text-xs text-ink transition-colors"
+                >
+                    Mode: <span class="font-bold">Day</span>
+                </p>
+
+                <script is:inline>
+                    function toggleTheme(checkbox) {
+                        const card = document.getElementById("switch-card");
+                        const text = document.getElementById("switch-text");
+                        if (checkbox.checked) {
+                            card.style.backgroundColor = "#1A1A1A";
+                            text.innerHTML =
+                                'Mode: <span class="font-bold text-white">Night</span>';
+                            text.style.color = "white";
+                        } else {
+                            card.style.backgroundColor = "#FFFFFF";
+                            text.innerHTML =
+                                'Mode: <span class="font-bold">Day</span>';
+                            text.style.color = "#1A1A1A";
+                        }
+                    }
+                </script>
+            </div>
+
+            <!-- 6. Typing Effect -->
+            <div
+                class="border border-ink p-8 flex flex-col items-center justify-center min-h-[250px] bg-gray-100 relative"
+            >
+                <span
+                    class="absolute top-4 left-4 text-[10px] font-mono text-gray-400"
+                    >06. TYPING</span
+                >
+                <div
+                    class="font-mono text-sm bg-white p-4 border border-ink shadow-sm w-full max-w-[200px]"
+                >
+                    <span
+                        class="border-r-2 border-ink animate-[blink_1s_step-end_infinite]"
+                        >Hello World_</span
+                    >
+                </div>
             </div>
         </div>
     </div>
 </section>
+
+<style>
+    /* Custom Keyframes for Labo specific animations */
+    @keyframes translateY {
+        0% {
+            transform: translateY(0);
+        }
+        100% {
+            transform: translateY(-50%);
+        }
+    }
+    .rotate-y-180 {
+        transform: rotateY(180deg);
+    }
+    .transform-style-3d {
+        transform-style: preserve-3d;
+    }
+    .backface-hidden {
+        backface-visibility: hidden;
+    }
+    .perspective-1000 {
+        perspective: 1000px;
+    }
+</style>

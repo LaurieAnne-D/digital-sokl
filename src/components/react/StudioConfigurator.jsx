@@ -9,11 +9,62 @@ export default function StudioConfigurator() {
         radius: 'square',
         mode: 'light',
         animScroll: 'fade',
-        animBtn: 'scale'
+        animBtn: 'scale',
+        servicesTitle: 'Nos Services',
+        services: [
+            { name: 'Service 1', price: '25€' },
+            { name: 'Service 2', price: '15€' }
+        ]
     });
 
-    // Options logic (using Set for easy add/remove)
     const [selectedOptions, setSelectedOptions] = useState(new Set(['services', 'whatsapp', 'map']));
+    const [isAiLoading, setIsAiLoading] = useState(false);
+    const [aiError, setAiError] = useState(null);
+    const [lastGeneratedName, setLastGeneratedName] = useState('');
+
+    const generateAIContent = async (name) => {
+        if (!name || name.length < 3) return;
+        if (name === lastGeneratedName) return; // prevent duplicate calls
+
+        setIsAiLoading(true);
+        setLastGeneratedName(name);
+        setAiError(null);
+        try {
+            const res = await fetch('/api/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                if (data.error) {
+                    setAiError(data.error);
+                } else if (res.status === 429) {
+                    setAiError("Trop de requêtes. Attendez 30s.");
+                } else {
+                    setAiError("Erreur IA.");
+                }
+                return;
+            }
+
+            if (data.slogan) {
+                setConfig(prev => ({
+                    ...prev,
+                    name: name,
+                    slogan: data.slogan,
+                    description: data.description,
+                    servicesTitle: data.servicesTitle || "Nos Services",
+                    services: data.services || prev.services
+                }));
+            }
+        } catch (e) {
+            console.error("Erreur IA", e);
+            setAiError("Erreur connexion.");
+        } finally {
+            setIsAiLoading(false);
+        }
+    };
 
     const [price, setPrice] = useState(800);
 
@@ -88,12 +139,50 @@ export default function StudioConfigurator() {
                             <div className="space-y-8 animate-fadeIn">
                                 <div>
                                     <label className="text-xs font-bold uppercase tracking-widest text-terracotta mb-3 block">Identité</label>
+
+                                    <div className="flex gap-2">
+                                        <input
+                                            type="text"
+                                            placeholder="Nom de l'activité"
+                                            className="section-input w-full bg-transparent border-b border-ink font-mono text-sm py-2 outline-none focus:border-terracotta"
+                                            value={config.name}
+                                            onChange={(e) => setConfig({ ...config, name: e.target.value })}
+                                        />
+
+                                        {/* BOUTON MAGIQUE MANUEL */}
+                                        <button
+                                            type="button"
+                                            onClick={() => generateAIContent(config.name)}
+                                            disabled={isAiLoading || !config.name}
+                                            className="bg-ink/5 hover:bg-terracotta/20 border border-ink/20 hover:border-terracotta text-terracotta rounded px-3 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                            title="Générer slogan et description avec l'IA"
+                                        >
+                                            {isAiLoading ? (
+                                                <i className="fa-solid fa-spinner fa-spin"></i>
+                                            ) : (
+                                                <i className="fa-solid fa-wand-magic-sparkles"></i>
+                                            )}
+                                        </button>
+                                    </div>
+
+                                    {/* Petit texte d'aide */}
+                                    <p className="text-[10px] text-gray-500 mt-2 ml-1">
+                                        <i className="fa-solid fa-circle-info mr-1"></i>
+                                        Entrez un nom et cliquez sur la baguette pour générer le contenu.
+                                    </p>
+
+                                    {aiError && (
+                                        <p className="text-[10px] text-red-500 mt-1 ml-1 font-mono">
+                                            {aiError}
+                                        </p>
+                                    )}
+
                                     <input
                                         type="text"
-                                        placeholder="Nom de votre activité..."
-                                        className="section-input w-full bg-transparent border-b border-ink font-mono text-sm py-2 outline-none focus:border-terracotta"
-                                        value={config.name}
-                                        onChange={(e) => setConfig({ ...config, name: e.target.value })}
+                                        placeholder="Slogan (généré par IA...)"
+                                        className="section-input w-full bg-transparent border-b border-ink/50 font-mono text-xs py-2 outline-none focus:border-terracotta mt-2 text-gray-600 italic"
+                                        value={config.slogan || ''}
+                                        onChange={(e) => setConfig({ ...config, slogan: e.target.value })}
                                     />
                                 </div>
 
@@ -205,11 +294,11 @@ export default function StudioConfigurator() {
                                 <div>
                                     <label className="text-xs font-bold uppercase tracking-widest text-terracotta mb-3 block">Couleur de marque</label>
                                     <div className="flex gap-4 border border-ink p-4 bg-white">
-                                        {['#E05D3A', '#3B82F6', '#10B981', '#8B5CF6'].map(c => (
+                                        {['#ff6d45', '#759eeb', '#A4BB74', '#d8ab3d', '#f1a9e5'].map(c => (
                                             <button
                                                 key={c}
                                                 type="button"
-                                                className={`w-8 h-8 rounded-full border border-gray-300 hover:scale-110 transition-transform ${config.themeColor === c ? 'ring-2 ring-ink ring-offset-2' : ''}`}
+                                                className={`w-8 h-8 rounded-full border border-transparent hover:scale-110 transition-transform ${config.themeColor === c ? 'ring-2 ring-ink ring-offset-2' : ''}`}
                                                 style={{ backgroundColor: c }}
                                                 onClick={() => setConfig({ ...config, themeColor: c })}
                                             ></button>
@@ -317,6 +406,11 @@ export default function StudioConfigurator() {
                         <h3 className={`text-3xl font-bold text-white mb-2 leading-none relative z-10 ${fontClass}`}>
                             {config.name || "Mon Activité"}
                         </h3>
+                        {config.slogan && (
+                            <p className="text-[10px] font-mono mb-2 italic relative z-10 animate-fadeIn" style={{ color: config.themeColor }}>
+                                "{config.slogan}"
+                            </p>
+                        )}
                         <div className="mt-4 flex gap-2 relative z-10">
                             <div className="w-2 h-2 rounded-full bg-green-500"></div>
                             <span className="text-[10px] text-white/80 font-mono">Ouvert aujourd'hui</span>
@@ -326,13 +420,26 @@ export default function StudioConfigurator() {
                     {/* Preview Body */}
                     <div className={`flex-1 p-4 space-y-4 overflow-y-auto scrollbar-hide ${isDark ? 'bg-[#1A1A1A]' : 'bg-gray-50'}`}>
 
+                        {/* AI Gen Description (Bio) */}
+                        {config.description && (
+                            <div className={`p-4 border ${cardBg} ${radiusClass} anim-scroll-${config.animScroll} shadow-sm`}>
+                                <div className="flex items-center gap-2 mb-2">
+                                    <i className="fa-solid fa-star" style={{ color: config.themeColor }}></i>
+                                    <span className={`font-bold text-xs ${textColor}`}>À propos</span>
+                                </div>
+                                <p className={`text-[10px] ${subColor} leading-relaxed`}>
+                                    {config.description}
+                                </p>
+                            </div>
+                        )}
+
                         {/* Main Action (Calendar) */}
                         {selectedOptions.has('calendar') && (
                             <button
                                 className={`w-full py-4 text-white text-sm font-bold uppercase shadow-lg hover:scale-105 transition-transform ${radiusClass} anim-btn-${config.animBtn}`}
                                 style={{ backgroundColor: config.themeColor }}
                             >
-                                Prendre Rendez-vous
+                                Réserver
                             </button>
                         )}
 
@@ -341,17 +448,15 @@ export default function StudioConfigurator() {
                             <div className={`p-4 border ${cardBg} ${radiusClass} anim-scroll-${config.animScroll} shadow-sm`}>
                                 <div className="flex items-center gap-2 mb-3 border-b border-gray-700/10 pb-2">
                                     <i className="fa-solid fa-list" style={{ color: config.themeColor }}></i>
-                                    <span className={`font-bold text-sm ${textColor}`}>Nos Services</span>
+                                    <span className={`font-bold text-sm ${textColor}`}>{config.servicesTitle}</span>
                                 </div>
                                 <div className="space-y-2">
-                                    <div className="flex justify-between items-center text-xs">
-                                        <span className={subColor}>Coupe Homme</span>
-                                        <span className={`font-bold ${textColor}`}>25€</span>
-                                    </div>
-                                    <div className="flex justify-between items-center text-xs">
-                                        <span className={subColor}>Barbe & Soin</span>
-                                        <span className={`font-bold ${textColor}`}>15€</span>
-                                    </div>
+                                    {config.services.map((service, index) => (
+                                        <div key={index} className="flex justify-between items-center text-xs">
+                                            <span className={subColor}>{service.name}</span>
+                                            <span className={`font-bold ${textColor}`}>{service.price}</span>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         )}
@@ -366,8 +471,8 @@ export default function StudioConfigurator() {
 
                         {selectedOptions.has('gallery') && (
                             <div className={`grid grid-cols-2 gap-2 anim-scroll-${config.animScroll}`}>
-                                <div className={`h-24 bg-gray-300 ${radiusClass} bg-cover bg-center`} style={{ backgroundImage: "url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=200&q=60')" }}></div>
-                                <div className={`h-24 bg-gray-300 ${radiusClass} bg-cover bg-center`} style={{ backgroundImage: "url('https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=200&q=60')" }}></div>
+                                <div className={`h-24 bg-gray-300 ${radiusClass} bg-cover bg-center`} style={{ backgroundImage: "url('https://plus.unsplash.com/premium_photo-1763727352035-14654c76d4d0?auto=format&fit=crop&w=200&q=60')" }}></div>
+                                <div className={`h-24 bg-gray-300 ${radiusClass} bg-cover bg-center`} style={{ backgroundImage: "url('https://plus.unsplash.com/premium_photo-1668367777677-4021cd9c7623?auto=format&fit=crop&w=200&q=60')" }}></div>
                             </div>
                         )}
 
@@ -392,12 +497,25 @@ export default function StudioConfigurator() {
                     {/* FABs */}
                     <div className="absolute bottom-6 right-6 flex gap-3 z-40 items-end">
                         {selectedOptions.has('whatsapp') && (
-                            <button className={`w-14 h-14 bg-green-500 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform ${fabRadius} anim-btn-${config.animBtn}`}>
+                            <button
+                                className={`w-14 h-14 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform ${fabRadius} anim-btn-${config.animBtn} backdrop-blur-md border border-white/20`}
+                                style={{
+                                    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+                                    boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37), inset 0 1px 0 rgba(255,255,255,0.2)'
+                                }}
+                            >
                                 <i className="fa-brands fa-whatsapp text-2xl"></i>
                             </button>
                         )}
                         {selectedOptions.has('phone') && (
-                            <button className={`w-14 h-14 bg-blue-600 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform ${fabRadius} anim-btn-${config.animBtn}`}>
+                            <button
+                                className={`w-14 h-14 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform ${fabRadius} anim-btn-${config.animBtn} backdrop-blur-md border border-white/20`}
+                                style={{
+                                    backgroundColor: config.themeColor,
+                                    opacity: 0.85,
+                                    boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.3)'
+                                }}
+                            >
                                 <i className="fa-solid fa-phone text-xl"></i>
                             </button>
                         )}

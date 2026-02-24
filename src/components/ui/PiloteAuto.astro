@@ -1,0 +1,375 @@
+---
+import DiagnosticChart from "../react/DiagnosticChart.jsx";
+import VampireChart from "../react/VampireChart.jsx";
+import SystemsTabs from "../react/SystemsTabs.jsx";
+---
+
+<section id="pilote-auto" class="py-24 border-b-ink bg-paper">
+    <div class="container mx-auto px-6 border-x-ink">
+        <!-- Header -->
+        <div class="mb-12">
+            <span
+                class="text-xs font-bold uppercase bg-acid text-ink px-2 py-1 mb-4 inline-block"
+            >
+                Guide Interactif
+            </span>
+            <h2
+                class="font-serif text-4xl md:text-5xl leading-none text-ink mb-4"
+            >
+                Pilote<br />Automatique.
+            </h2>
+            <p class="font-mono text-sm text-gray-600 max-w-xl">
+                Le manuel pour ceux qui excellent dans leur métier mais
+                souffrent avec l'administratif.
+            </p>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="flex flex-wrap gap-2 mb-12 border-b-ink pb-6">
+            <button
+                data-chapter="intro"
+                class="chapter-tab px-4 py-2 font-mono text-xs uppercase tracking-wider bg-ink text-acid border-ink"
+            >
+                Intro
+            </button>
+            <button
+                data-chapter="diagnostic"
+                class="chapter-tab px-4 py-2 font-mono text-xs uppercase tracking-wider bg-white text-ink border-ink hover:bg-paper"
+            >
+                Diagnostic
+            </button>
+            <button
+                data-chapter="method"
+                class="chapter-tab px-4 py-2 font-mono text-xs uppercase tracking-wider bg-white text-ink border-ink hover:bg-paper"
+            >
+                La Méthode
+            </button>
+            <button
+                data-chapter="vampires"
+                class="chapter-tab px-4 py-2 font-mono text-xs uppercase tracking-wider bg-white text-ink border-ink hover:bg-paper"
+            >
+                Vampires
+            </button>
+            <button
+                data-chapter="systems"
+                class="chapter-tab px-4 py-2 font-mono text-xs uppercase tracking-wider bg-white text-ink border-ink hover:bg-paper"
+            >
+                3 Systèmes
+            </button>
+        </div>
+
+        <!-- Chapter Contents -->
+        <div class="chapter-contents">
+            <!-- Chapter: Intro -->
+            <div id="chapter-intro" class="chapter-content">
+                <div class="max-w-3xl mx-auto text-center py-12">
+                    <span class="text-6xl mb-6 block">🐙</span>
+                    <h3 class="font-serif text-3xl mb-6">
+                        Vous n'êtes pas une pieuvre.
+                    </h3>
+                    <p
+                        class="font-mono text-sm text-gray-600 mb-6 leading-relaxed"
+                    >
+                        Votre téléphone sonne pendant que vous travaillez. Vous
+                        faites vos factures le soir quand les enfants dorment.
+                        Vous avez l'impression d'avoir 8 bras, mais ça ne suffit
+                        toujours pas.
+                    </p>
+                    <div class="bg-ink text-white p-6 inline-block">
+                        <p class="font-bold text-sm uppercase tracking-wider">
+                            Le but n'est pas de travailler plus dur,<br />
+                            mais de construire un <span class="text-acid"
+                                >système</span
+                            > qui travaille pour vous.
+                        </p>
+                    </div>
+                    <div class="mt-8">
+                        <button
+                            data-goto="diagnostic"
+                            class="bg-terracotta text-white px-8 py-4 font-bold uppercase tracking-wider hover:bg-terracotta/80 transition-colors shadow-[4px_4px_0px_0px_#1A1A1A]"
+                        >
+                            <i class="fa-solid fa-stethoscope mr-2"></i>
+                            Faire le test "Pieuvre"
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter: Diagnostic -->
+            <div id="chapter-diagnostic" class="chapter-content hidden">
+                <div class="mb-8">
+                    <span
+                        class="text-xs font-mono text-terracotta uppercase tracking-widest"
+                        >Chapitre 1</span
+                    >
+                    <h3 class="font-serif text-2xl mt-2">
+                        Le Diagnostic du Quotidien
+                    </h3>
+                    <p class="font-mono text-xs text-gray-500 mt-2">
+                        Cochez ce qui vous arrive régulièrement et visualisez
+                        votre charge mentale.
+                    </p>
+                </div>
+                <DiagnosticChart client:visible />
+
+                <!-- Next Chapter Button -->
+                <div class="mt-8 flex justify-end">
+                    <button
+                        data-goto="method"
+                        class="group flex items-center gap-3 bg-ink text-white px-6 py-3 font-mono text-xs uppercase tracking-wider hover:bg-terracotta transition-colors"
+                    >
+                        Chapitre suivant : La Méthode
+                        <i
+                            class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"
+                        ></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chapter: Method -->
+            <div id="chapter-method" class="chapter-content hidden">
+                <div class="mb-8">
+                    <span
+                        class="text-xs font-mono text-terracotta uppercase tracking-widest"
+                        >Chapitre 2</span
+                    >
+                    <h3 class="font-serif text-2xl mt-2">
+                        La Méthode Maïté 🥘
+                    </h3>
+                    <p class="font-mono text-xs text-gray-500 mt-2">
+                        Un "Process", c'est juste une recette de cuisine. Si
+                        c'est écrit, on n'a plus besoin de réfléchir.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Before -->
+                    <div
+                        class="bg-white p-6 border-ink opacity-70 hover:opacity-100 transition-opacity"
+                    >
+                        <div class="flex items-center gap-3 mb-4 text-red-500">
+                            <i class="fa-solid fa-brain text-2xl"></i>
+                            <h4
+                                class="font-bold uppercase tracking-wider text-sm"
+                            >
+                                Sans Recette (Dans la tête)
+                            </h4>
+                        </div>
+                        <div
+                            class="space-y-3 text-xs font-mono text-gray-600 italic border-l-4 border-red-200 pl-4"
+                        >
+                            <p>
+                                "Euh, il m'a demandé un devis... Je lui ai
+                                répondu ?"
+                            </p>
+                            <p>
+                                "J'ai oublié de demander son adresse pour la
+                                facture."
+                            </p>
+                            <p>"Mince, j'ai pas envoyé mes CGV."</p>
+                            <p>"C'était quoi son nom déjà ?"</p>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <span
+                                class="bg-red-100 text-red-600 px-3 py-1 text-xs font-bold uppercase"
+                            >
+                                Résultat : Stress & Oublis
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- After -->
+                    <div
+                        class="bg-white p-6 border-2 border-acid shadow-[4px_4px_0px_0px_#CCFF00]"
+                    >
+                        <div class="flex items-center gap-3 mb-4 text-acid">
+                            <i class="fa-solid fa-scroll text-2xl text-ink"></i>
+                            <h4
+                                class="font-bold uppercase tracking-wider text-sm text-ink"
+                            >
+                                Avec La Méthode Maïté
+                            </h4>
+                        </div>
+                        <ul class="space-y-3 text-xs font-mono">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-regular fa-square-check text-acid"
+                                ></i>
+                                1. Ouvrir le modèle "Réponse Devis".
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-regular fa-square-check text-acid"
+                                ></i>
+                                2. Remplir les 3 cases (Nom, Prestation, Prix).
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-regular fa-square-check text-acid"
+                                ></i>
+                                3. Cliquer sur "Envoyer" avec le lien Calendly.
+                            </li>
+                        </ul>
+                        <div class="mt-6 text-center">
+                            <span
+                                class="bg-acid text-ink px-3 py-1 text-xs font-bold uppercase"
+                            >
+                                Résultat : 2 minutes chrono
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Chapter Button -->
+                <div class="mt-8 flex justify-end">
+                    <button
+                        data-goto="vampires"
+                        class="group flex items-center gap-3 bg-ink text-white px-6 py-3 font-mono text-xs uppercase tracking-wider hover:bg-terracotta transition-colors"
+                    >
+                        Chapitre suivant : Vampires
+                        <i
+                            class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"
+                        ></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chapter: Vampires -->
+            <div id="chapter-vampires" class="chapter-content hidden">
+                <div class="bg-ink text-white p-8 -mx-6 md:mx-0">
+                    <div class="mb-8">
+                        <span
+                            class="text-xs font-mono text-terracotta uppercase tracking-widest"
+                            >Chapitre 3</span
+                        >
+                        <h3 class="font-serif text-2xl mt-2 text-white">
+                            Les Tâches Vampires 🧛‍♂️
+                        </h3>
+                        <p class="font-mono text-xs text-gray-400 mt-2">
+                            Voici les tâches qui vous sucent le sang (et le
+                            temps). Cliquez "Automatiser" pour voir le gain.
+                        </p>
+                    </div>
+                    <VampireChart client:visible />
+
+                    <!-- Next Chapter Button -->
+                    <div class="mt-8 flex justify-end">
+                        <button
+                            data-goto="systems"
+                            class="group flex items-center gap-3 bg-acid text-ink px-6 py-3 font-mono text-xs uppercase tracking-wider hover:bg-white transition-colors"
+                        >
+                            Chapitre suivant : 3 Systèmes
+                            <i
+                                class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"
+                            ></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chapter: Systems -->
+            <div id="chapter-systems" class="chapter-content hidden">
+                <div class="mb-8">
+                    <span
+                        class="text-xs font-mono text-terracotta uppercase tracking-widest"
+                        >Chapitre 4</span
+                    >
+                    <h3 class="font-serif text-2xl mt-2">
+                        3 Systèmes à copier ce soir 🛠️
+                    </h3>
+                    <p class="font-mono text-xs text-gray-500 mt-2">
+                        Pas besoin de savoir coder. Voici 3 outils simples pour
+                        arrêter de faire l'esclave de votre administratif.
+                    </p>
+                </div>
+                <SystemsTabs client:visible />
+
+                <!-- Final CTA Button -->
+                <div class="mt-8 flex justify-center">
+                    <a
+                        href="#services"
+                        class="group flex items-center gap-3 bg-terracotta text-white px-8 py-4 font-bold uppercase tracking-wider hover:bg-ink transition-colors shadow-[4px_4px_0px_0px_#1A1A1A]"
+                    >
+                        <i class="fa-solid fa-rocket"></i>
+                        Passez à l'action maintenant
+                        <i
+                            class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"
+                        ></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Bar -->
+        <div
+            class="mt-12 bg-ink text-white p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+            <div>
+                <p class="font-mono text-xs text-gray-400 mb-1">
+                    Le mot de la fin
+                </p>
+                <p class="font-serif text-xl md:text-2xl">
+                    Savoir <span class="text-acid">QUOI</span> faire est facile.<br
+                        class="hidden md:block"
+                    />
+                    Le <span class="text-terracotta">CONFIGURER</span> prend du temps.
+                </p>
+            </div>
+            <a
+                href="#services"
+                class="bg-acid text-ink px-8 py-4 font-bold uppercase tracking-wider hover:bg-white transition-colors shadow-[4px_4px_0px_0px_#E05D3A] hover:shadow-none hover:translate-x-1 hover:translate-y-1 whitespace-nowrap"
+            >
+                → Je configure pour vous
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Chapter Navigation
+    document.addEventListener("DOMContentLoaded", () => {
+        const tabs =
+            document.querySelectorAll<HTMLButtonElement>(".chapter-tab");
+        const contents =
+            document.querySelectorAll<HTMLDivElement>(".chapter-content");
+        const gotoButtons =
+            document.querySelectorAll<HTMLButtonElement>("[data-goto]");
+
+        function showChapter(chapterId: string) {
+            // Update tabs
+            tabs.forEach((tab) => {
+                if (tab.dataset.chapter === chapterId) {
+                    tab.classList.remove(
+                        "bg-white",
+                        "text-ink",
+                        "hover:bg-paper",
+                    );
+                    tab.classList.add("bg-ink", "text-acid");
+                } else {
+                    tab.classList.remove("bg-ink", "text-acid");
+                    tab.classList.add("bg-white", "text-ink", "hover:bg-paper");
+                }
+            });
+
+            // Update content
+            contents.forEach((content) => {
+                if (content.id === `chapter-${chapterId}`) {
+                    content.classList.remove("hidden");
+                } else {
+                    content.classList.add("hidden");
+                }
+            });
+        }
+
+        // Tab click handlers
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                showChapter(tab.dataset.chapter || "intro");
+            });
+        });
+
+        // Goto button handlers
+        gotoButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                showChapter(btn.dataset.goto || "intro");
+            });
+        });
+    });
+</script>

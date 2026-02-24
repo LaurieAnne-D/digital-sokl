@@ -4,9 +4,11 @@ import Navbar from "../components/ui/Navbar.astro";
 import Hero from "../components/ui/Hero.astro";
 import Studio from "../components/ui/Studio.astro";
 import Challenges from "../components/ui/Challenges.astro";
-import Labo from "../components/ui/Labo.astro";
 import Services from "../components/ui/Services.astro";
+import PiloteAuto from "../components/ui/PiloteAuto.astro";
+import AutopsieDigitale from "../components/react/AutopsieDigitale.jsx";
 import Advice from "../components/ui/Advice.astro";
+import Labo from "../components/ui/Labo.astro";
 import Simulator from "../components/ui/Simulator.astro";
 import Projects from "../components/ui/Projects.astro";
 import Footer from "../components/ui/Footer.astro";
@@ -19,9 +21,11 @@ import Footer from "../components/ui/Footer.astro";
 		<Hero />
 		<Studio />
 		<Challenges />
-		<Labo />
 		<Services />
+		<PiloteAuto />
+		<AutopsieDigitale client:visible />
 		<Advice />
+		<Labo />
 		<Simulator />
 		<Projects />
 	</main>

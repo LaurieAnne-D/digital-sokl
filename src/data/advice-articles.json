@@ -1,0 +1,780 @@
+[
+    {
+        "id": "excel-vs-notion",
+        "title": "Productivité : Notion vs Excel",
+        "subtitle": "Le duel philosophique et technique pour 2026",
+        "summary": "Analyse comparative de la productivité numérique en 2026 : Le Paradigme Notion contre l'Hégémonie Microsoft Excel.",
+        "audioSrc": "/assets/excelvsnotion.mp3",
+        "tags": [
+            "Outils",
+            "Productivité",
+            "Duel"
+        ],
+        "readTime": "8 min",
+        "date": "2026-01-27",
+        "content": {
+            "intro": "L'évolution des environnements de travail numérique a atteint, en 2026, un point de saturation et de divergence technologique sans précédent. Au cœur de cette transformation se trouve un duel philosophique et technique entre deux géants de la gestion de l'information : Microsoft Excel, l'ancêtre vénérable mais perpétuellement réinventé de l'analyse de données, et Notion, l'espace de travail unifié qui a redéfini la gestion de la connaissance par le biais d'une architecture modulaire.",
+            "sections": [
+                {
+                    "title": "L'Architecture Fondamentale : Cellules contre Blocs",
+                    "text": "La distinction primordiale entre les deux plateformes réside dans leur unité structurelle atomique. Pour Microsoft Excel, cette unité est la cellule, une entité immuable insérée dans une grille bidimensionnelle infinie. Cette conception est optimisée pour le calcul relationnel. À l'opposé, Notion repose sur le concept de bloc. Chaque élément est un bloc indépendant doté d'un identifiant unique (UUID). Cette modularité permet une flexibilité de mise en page que la grille rigide d'Excel ne peut offrir."
+                },
+                {
+                    "title": "La Puissance de Calcul et l'Analyse Quantitative",
+                    "text": "Malgré la montée en puissance de Notion, Excel conserve une avance technique inattaquable en matière de calcul intensif. La capacité d'Excel à traiter des millions de lignes sans dégradation notable est déterminante. En 2026, l'intégration de Python dans Excel a franchi une étape majeure. Notion, en revanche, n'est pas un logiciel de calcul au sens strict ; ses agrégations nécessitent des relations complexes."
+                },
+                {
+                    "title": "L'IA Agentique : Copilot contre Notion AI",
+                    "text": "En 2026, l'IA est un membre à part entière de l'équipe. Excel 'Agent Mode' exécute des tâches multi-étapes de manière autonome. Notion AI excelle dans la synthèse de la connaissance et l'organisation (Q&A, comptes-rendus). Si l'IA d'Excel aide à calculer, celle de Notion aide à penser."
+                },
+                {
+                    "title": "Flux de Travail : Connectivité contre Calcul",
+                    "text": "Notion a été conçu pour remplacer une multitude d'outils disparates (Trello, Google Docs) en centralisant tout. Excel nécessite souvent des solutions de contournement pour la gestion de projet moderne. Cependant, Notion peut devenir un handicap sans gouvernance stricte, menant à une 'pollution' des données."
+                },
+                {
+                    "title": "Sécurité et Gouvernance",
+                    "text": "La sécurité est le domaine où Excel (via SharePoint) domine pour les grandes entreprises (DLP, normes SOC 2). Notion a progressé (SOC 2 Type II) mais ses permissions restent moins granulaires (niveau page vs niveau cellule chez Excel)."
+                },
+                {
+                    "title": "Conclusion : Une Convergence Inévitable",
+                    "text": "La question n'est plus de savoir qui est le meilleur, mais comment les orchestrer. Utilisez Excel comme 'moteur de données' (Back-end) et Notion comme 'interface de connaissance' (Front-end). L'avenir réside dans la maîtrise de la circulation de l'information entre des systèmes spécialisés."
+                }
+            ],
+            "tabs": {
+                "overview": {
+                    "radarData": {
+                        "labels": [
+                            "Calcul & Data",
+                            "Flexibilité Design",
+                            "Collaboration",
+                            "Facilité (Débutant)",
+                            "Structuration",
+                            "Prix/Gratuité"
+                        ],
+                        "datasets": [
+                            {
+                                "label": "Excel",
+                                "data": [
+                                    10,
+                                    4,
+                                    6,
+                                    5,
+                                    9,
+                                    7
+                                ],
+                                "borderColor": "#10B981",
+                                "backgroundColor": "rgba(16, 185, 129, 0.2)"
+                            },
+                            {
+                                "label": "Notion",
+                                "data": [
+                                    4,
+                                    9,
+                                    9,
+                                    8,
+                                    7,
+                                    8
+                                ],
+                                "borderColor": "#1A1A1A",
+                                "backgroundColor": "rgba(26, 26, 26, 0.2)"
+                            }
+                        ]
+                    }
+                },
+                "duel": {
+                    "categories": [
+                        {
+                            "id": "data",
+                            "name": "Gestion de Données",
+                            "title": "Gestion de Données & Calculs",
+                            "winner": "Excel",
+                            "winnerColor": "text-emerald-600",
+                            "desc": "Excel est le roi des chiffres (>1M lignes). Notion ralentit après 5000 éléments.",
+                            "excelPoints": [
+                                "1M+ lignes / feuille",
+                                "Formules matricielles",
+                                "Graphiques natifs puissants"
+                            ],
+                            "notionPoints": [
+                                "Ralentissements avec volume",
+                                "Formules basiques",
+                                "Pas de graphiques avancés"
+                            ],
+                            "scores": [
+                                95,
+                                40
+                            ]
+                        },
+                        {
+                            "id": "project",
+                            "name": "Gestion de Projet",
+                            "title": "Gestion de Projet & Wiki",
+                            "winner": "Notion",
+                            "winnerColor": "text-ink",
+                            "desc": "Notion brille par sa capacité à lier documents et tâches. Excel est trop rigide pour cela.",
+                            "excelPoints": [
+                                "Interface rigide",
+                                "Texte riche difficile",
+                                "Pas de sous-pages"
+                            ],
+                            "notionPoints": [
+                                "Pages imbriquées",
+                                "Vues Kanban/Calendrier",
+                                "Texte riche & médias"
+                            ],
+                            "scores": [
+                                40,
+                                95
+                            ]
+                        },
+                        {
+                            "id": "learning",
+                            "name": "Courbe d'Apprentissage",
+                            "title": "Courbe d'Apprentissage",
+                            "winner": "Excel (Expert)",
+                            "winnerColor": "text-ink",
+                            "desc": "Notion est facile à prendre en main mais difficile à structurer proprement. Excel est connu, mais terrifiant pour les novices.",
+                            "excelPoints": [
+                                "Interface intimidante",
+                                "Langage de formule à apprendre",
+                                "Erreurs fréquentes"
+                            ],
+                            "notionPoints": [
+                                "Intuitif (Drag & Drop)",
+                                "Risque de désorganisation",
+                                "Concept de bases unique"
+                            ],
+                            "scores": [
+                                60,
+                                80
+                            ]
+                        },
+                        {
+                            "id": "mobile",
+                            "name": "Mobile & Offline",
+                            "title": "Expérience Mobile",
+                            "winner": "Égalité",
+                            "winnerColor": "text-purple-600",
+                            "desc": "Notion a une excellente application mobile, mais le mode hors-ligne est son talon d'Achille. Excel mobile est limité, mais accessible hors ligne.",
+                            "excelPoints": [
+                                "Vrai mode hors-ligne",
+                                "Saisie difficile sur mobile",
+                                "Gestion fichiers lourde"
+                            ],
+                            "notionPoints": [
+                                "UI mobile superbe",
+                                "Pas de vrai mode hors-ligne",
+                                "Synchro instantanée"
+                            ],
+                            "scores": [
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "decision": {
+                    "title": "Assistant de Choix"
+                },
+                "article": {
+                    "title": "Lecture Complète"
+                }
+            }
+        }
+    },
+    {
+        "id": "dark-mode-ux",
+        "title": "Pourquoi le Dark Mode Vend Mieux",
+        "subtitle": "Analyse UX & Conversion",
+        "summary": "Le mode sombre n'est plus une simple préférence esthétique. C'est un levier de rétention et un outil puissant de conversion.",
+        "audioSrc": "/assets/audios/darkmode.mp3",
+        "tags": [
+            "UX",
+            "Conversion",
+            "Psychologie"
+        ],
+        "readTime": "6 min",
+        "date": "2026-02-14",
+        "content": {
+            "intro": "Le mode sombre n'est plus une simple préférence esthétique. C'est un levier de rétention, une attente utilisateur standardisée, et un outil puissant pour augmenter la perception de valeur.",
+            "tabs": {
+                "psychology": {
+                    "title": "Psychologie & Luxe",
+                    "heroText": "La Perception de Valeur (L'effet 'Luxe')",
+                    "description": "Dans cette section, nous explorons l'impact psychologique du contraste. Les marques de luxe (horlogerie, automobile, streaming) privilégient les interfaces sombres car elles accentuent les couleurs des produits et réduisent le 'bruit' visuel.",
+                    "instructions": "Utilisez le commutateur ci-dessous pour voir comment le même contenu est perçu différemment selon le fond. Notez comment l'attention se focalise sur l'image et le bouton d'action en mode sombre.",
+                    "observation": "En mode sombre, les couleurs de saturation élevée (comme le bouton 'Acheter') ressortent davantage grâce au contraste accru, augmentant le CTR (Click-Through Rate).",
+                    "interactive": "toggle-demo"
+                },
+                "data": {
+                    "title": "Données & Adoption",
+                    "heroText": "Les Chiffres : Une Attente Utilisateur",
+                    "description": "Le Dark Mode n'est pas une niche. Les données montrent une adoption massive, en particulier sur mobile. Ignorer cette préférence peut entraîner une friction immédiate pour l'utilisateur habitué à une interface sombre.",
+                    "charts": [
+                        {
+                            "type": "doughnut",
+                            "title": "Préférence des Utilisateurs (Mobile)",
+                            "source": "Aggregation de données OS (2024)",
+                            "analysis": "Plus de 80% des utilisateurs basculent en mode sombre lorsqu'il est disponible, souvent configuré par défaut au niveau du système (OS).",
+                            "data": {
+                                "labels": [
+                                    "Mode Sombre",
+                                    "Mode Clair",
+                                    "Auto/Système"
+                                ],
+                                "datasets": [
+                                    {
+                                        "data": [
+                                            45,
+                                            18,
+                                            37
+                                        ],
+                                        "backgroundColor": [
+                                            "#1A1A1A",
+                                            "#E2E8F0",
+                                            "#E05D3A"
+                                        ],
+                                        "borderWidth": 0
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "type": "bar",
+                            "title": "Temps de Rétention Moyen",
+                            "source": "Comparaison : Site avec vs. sans option Dark Mode",
+                            "analysis": "Le confort visuel réduit la fatigue, prolongeant les sessions de navigation de 15 à 20% en soirée.",
+                            "data": {
+                                "labels": [
+                                    "Site Standard",
+                                    "Site avec Dark Mode"
+                                ],
+                                "datasets": [
+                                    {
+                                        "label": "Durée moyenne de session (min)",
+                                        "data": [
+                                            2.5,
+                                            3.8
+                                        ],
+                                        "backgroundColor": [
+                                            "#CBD5E1",
+                                            "#1A1A1A"
+                                        ],
+                                        "borderRadius": 4
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "tech": {
+                    "title": "Technique & Santé",
+                    "heroText": "L'Argument Technique & Santé",
+                    "description": "Au-delà de l'esthétique, le mode sombre offre des avantages tangibles : économie de batterie sur les écrans OLED et réduction de l'émission de lumière bleue, favorisant une navigation tardive (moments clés pour les achats impulsifs).",
+                    "healthTitle": "Réduction de la fatigue oculaire",
+                    "healthText": "La 'Computer Vision Syndrome' affecte 50% des utilisateurs. Le texte clair sur fond sombre (polarité négative) réduit l'éblouissement dans les environnements peu éclairés.",
+                    "healthStat": "-12%",
+                    "healthStatLabel": "Taux de rebond (Soir)",
+                    "healthStatDesc": "Les sites adaptatifs conservent les utilisateurs plus longtemps après 20h.",
+                    "charts": [
+                        {
+                            "type": "bar-horizontal",
+                            "title": "Économie d'Énergie",
+                            "subtitle": "Consommation batterie sur écran OLED (100% Luminosité)",
+                            "data": {
+                                "labels": [
+                                    "Mode Clair (100% Lum)",
+                                    "Mode Sombre (100% Lum)"
+                                ],
+                                "datasets": [
+                                    {
+                                        "label": "Consommation (mW)",
+                                        "data": [
+                                            100,
+                                            40
+                                        ],
+                                        "backgroundColor": [
+                                            "rgba(255, 255, 255, 0.2)",
+                                            "#10B981"
+                                        ],
+                                        "borderColor": [
+                                            "rgba(255, 255, 255, 0.5)",
+                                            "#10B981"
+                                        ],
+                                        "borderWidth": 1,
+                                        "borderRadius": 4
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "tips": {
+                    "title": "Points Clés",
+                    "heroText": "Points Clés à Retenir",
+                    "items": [
+                        {
+                            "title": "Ne pas utiliser de noir pur",
+                            "description": "Évitez le #000000. Utilisez un gris foncé (ex: #121212) pour éviter le 'smearing' sur OLED et réduire la fatigue.",
+                            "color": "terracotta"
+                        },
+                        {
+                            "title": "Désaturer les couleurs",
+                            "description": "Les couleurs vives vibrent sur fond noir. Réduisez la saturation des couleurs d'accentuation pour maintenir la lisibilité.",
+                            "color": "acid"
+                        },
+                        {
+                            "title": "Respecter le Système",
+                            "description": "Utilisez la requête media prefers-color-scheme pour s'adapter automatiquement au choix de l'OS de l'utilisateur.",
+                            "color": "ink"
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "id": "seo-local-antilles",
+        "title": "SEO Local Antilles : Stratégie de Visibilité",
+        "subtitle": "Être visible dans un marché insulaire mobile-first",
+        "summary": "De la Guadeloupe à la Martinique, les règles du jeu digital sont uniques. Découvrez comment transformer votre présence en ligne dans un marché mobile-first.",
+        "audioSrc": "/assets/seolocal.mp3",
+        "tags": [
+            "SEO",
+            "Local",
+            "Antilles"
+        ],
+        "readTime": "7 min",
+        "date": "2026-01-28",
+        "content": {
+            "intro": "De la Guadeloupe à la Martinique, les règles du jeu digital sont uniques. L'insularité renforce la recherche de proximité. Google Maps est souvent le premier point de contact avant même votre site web. Découvrez comment transformer votre présence en ligne dans un marché mobile-first.",
+            "tabs": {
+                "market": {
+                    "title": "Le Marché",
+                    "heroText": "Le Paysage Digital Antillais",
+                    "description": "Cette section analyse les habitudes de recherche spécifiques à notre région. Comprendre que le mobile domine largement permet de prioriser les investissements techniques sur la vitesse et l'ergonomie.",
+                    "insights": [
+                        {
+                            "icon": "📱",
+                            "title": "La Domination du Mobile",
+                            "text": "Aux Antilles, le smartphone est le premier écran. Plus de 80% des recherches locales sont effectuées sur mobile. Votre site doit être ultra-rapide.",
+                            "color": "teal"
+                        },
+                        {
+                            "icon": "📍",
+                            "title": "L'Intention Locale",
+                            "text": "L'insularité renforce la recherche de proximité. Google Maps est souvent le premier point de contact avant même votre site web.",
+                            "color": "terracotta"
+                        }
+                    ],
+                    "factBox": {
+                        "title": "Le Saviez-vous ?",
+                        "text": "Les recherches vocales incluant des expressions locales sont en hausse de 35% sur les 2 dernières années."
+                    },
+                    "deviceChart": {
+                        "type": "doughnut",
+                        "title": "Répartition des Appareils (Trafic Local)",
+                        "data": {
+                            "labels": [
+                                "Mobile",
+                                "Desktop",
+                                "Tablette"
+                            ],
+                            "datasets": [
+                                {
+                                    "data": [
+                                        78,
+                                        18,
+                                        4
+                                    ],
+                                    "backgroundColor": [
+                                        "#1A1A1A",
+                                        "#E05D3A",
+                                        "#E0FF4F"
+                                    ],
+                                    "borderWidth": 0
+                                }
+                            ]
+                        }
+                    }
+                },
+                "simulator": {
+                    "title": "Simulateur Stratégie",
+                    "heroText": "Simulateur de Stratégie Locale",
+                    "description": "Utilisez cet outil pour explorer le potentiel de votre marché. En croisant votre localisation et votre secteur, l'application génère une estimation des volumes de recherche et des conseils personnalisés.",
+                    "islands": [
+                        {
+                            "value": "martinique",
+                            "label": "Martinique (972)"
+                        },
+                        {
+                            "value": "guadeloupe",
+                            "label": "Guadeloupe (971)"
+                        },
+                        {
+                            "value": "guyane",
+                            "label": "Guyane (973)"
+                        },
+                        {
+                            "value": "reunion",
+                            "label": "La Réunion (974)"
+                        }
+                    ],
+                    "industries": [
+                        {
+                            "value": "tourism",
+                            "label": "Tourisme & Location"
+                        },
+                        {
+                            "value": "restaurant",
+                            "label": "Restauration & Sorties"
+                        },
+                        {
+                            "value": "service",
+                            "label": "Services (Plombier, Avocat...)"
+                        },
+                        {
+                            "value": "retail",
+                            "label": "Commerce de Détail"
+                        }
+                    ],
+                    "data": {
+                        "martinique": {
+                            "tourism": {
+                                "keywords": [
+                                    "Location voiture Martinique",
+                                    "Hôtel Fort-de-France",
+                                    "Plage des Salines",
+                                    "Excursion bateau Martinique",
+                                    "Gîte Sainte-Anne"
+                                ],
+                                "volumes": [
+                                    12000,
+                                    5400,
+                                    3200,
+                                    2100,
+                                    1800
+                                ],
+                                "advice": "Le secteur touristique est ultra-concurrentiel. Misez sur la longue traîne pour vous démarquer."
+                            },
+                            "restaurant": {
+                                "keywords": [
+                                    "Restaurant Fort-de-France",
+                                    "Meilleur accras Martinique",
+                                    "Brunch Trois-Ilets",
+                                    "Manger local Martinique",
+                                    "Restaurant bord de mer"
+                                ],
+                                "volumes": [
+                                    4500,
+                                    1200,
+                                    800,
+                                    1500,
+                                    2500
+                                ],
+                                "advice": "Les photos de plats et les horaires à jour sont cruciaux pour la conversion."
+                            },
+                            "service": {
+                                "keywords": [
+                                    "Plombier Martinique",
+                                    "Avocat Fort-de-France",
+                                    "Coiffeur Lamentin",
+                                    "Climatisation 972",
+                                    "Agence web Martinique"
+                                ],
+                                "volumes": [
+                                    800,
+                                    600,
+                                    1500,
+                                    1100,
+                                    400
+                                ],
+                                "advice": "La confiance est clé. Accumulez les avis clients positifs."
+                            },
+                            "retail": {
+                                "keywords": [
+                                    "Magasin Martinique",
+                                    "Livraison fleurs 972",
+                                    "Supermarché Fort-de-France",
+                                    "Bricolage Martinique",
+                                    "Vêtements femme"
+                                ],
+                                "volumes": [
+                                    2200,
+                                    900,
+                                    3500,
+                                    1800,
+                                    2800
+                                ],
+                                "advice": "Mettez en avant vos stocks disponibles en magasin."
+                            }
+                        },
+                        "guadeloupe": {
+                            "tourism": {
+                                "keywords": [
+                                    "Location voiture Guadeloupe",
+                                    "Gîte Deshaies",
+                                    "Volcan Soufrière visite",
+                                    "Hôtel Gosier",
+                                    "Plongée Malendure"
+                                ],
+                                "volumes": [
+                                    13500,
+                                    2200,
+                                    1800,
+                                    4800,
+                                    1200
+                                ],
+                                "advice": "Ciblez les activités spécifiques à Basse-Terre vs Grande-Terre."
+                            },
+                            "restaurant": {
+                                "keywords": [
+                                    "Restaurant Pointe-à-Pitre",
+                                    "Bokit Guadeloupe",
+                                    "Restaurant Saint-François",
+                                    "Dîner langouste",
+                                    "Traiteur créole"
+                                ],
+                                "volumes": [
+                                    3200,
+                                    4500,
+                                    2800,
+                                    1100,
+                                    900
+                                ],
+                                "advice": "Le 'Bokit' est une institution ! Utilisez des posts Google Business."
+                            },
+                            "service": {
+                                "keywords": [
+                                    "Garage auto Jarry",
+                                    "Médecin Les Abymes",
+                                    "Climatisation Guadeloupe",
+                                    "Comptable Baie-Mahault",
+                                    "Nettoyage 971"
+                                ],
+                                "volumes": [
+                                    1200,
+                                    1500,
+                                    1800,
+                                    500,
+                                    700
+                                ],
+                                "advice": "Jarry est le poumon économique. Optimisez pour Jarry spécifiquement."
+                            },
+                            "retail": {
+                                "keywords": [
+                                    "Centre commercial Destreland",
+                                    "Achat meubles Guadeloupe",
+                                    "Pharmacie de garde 971",
+                                    "Bio Guadeloupe",
+                                    "Informatique Jarry"
+                                ],
+                                "volumes": [
+                                    8500,
+                                    1600,
+                                    2500,
+                                    800,
+                                    1100
+                                ],
+                                "advice": "Les horaires d'ouverture sont l'info la plus cherchée."
+                            }
+                        },
+                        "guyane": {
+                            "tourism": {
+                                "keywords": [
+                                    "Hôtel Cayenne",
+                                    "Excursion forêt amazonienne",
+                                    "Iles du Salut",
+                                    "Location voiture Guyane",
+                                    "Guide Guyane"
+                                ],
+                                "volumes": [
+                                    2500,
+                                    1200,
+                                    1800,
+                                    3500,
+                                    900
+                                ],
+                                "advice": "L'écotourisme est un levier majeur."
+                            },
+                            "restaurant": {
+                                "keywords": [
+                                    "Restaurant Cayenne",
+                                    "Cuisine locale Guyane",
+                                    "Restaurant Kourou",
+                                    "Livraison repas Cayenne",
+                                    "Sortir Cayenne"
+                                ],
+                                "volumes": [
+                                    2200,
+                                    800,
+                                    1100,
+                                    1500,
+                                    1200
+                                ],
+                                "advice": "La livraison est en plein essor."
+                            },
+                            "service": {
+                                "keywords": [
+                                    "Plombier Cayenne",
+                                    "Garage Kourou",
+                                    "Coiffeur Remire-Montjoly",
+                                    "Climatisation 973",
+                                    "Avocat Guyane"
+                                ],
+                                "volumes": [
+                                    700,
+                                    600,
+                                    900,
+                                    1200,
+                                    400
+                                ],
+                                "advice": "Précisez bien votre zone d'intervention."
+                            },
+                            "retail": {
+                                "keywords": [
+                                    "Supermarché Cayenne",
+                                    "Magasin sport Guyane",
+                                    "Informatique Cayenne",
+                                    "Meubles 973",
+                                    "Vêtements Cayenne"
+                                ],
+                                "volumes": [
+                                    2800,
+                                    1100,
+                                    900,
+                                    1300,
+                                    1600
+                                ],
+                                "advice": "Utilisez les Posts Google pour les arrivages."
+                            }
+                        },
+                        "reunion": {
+                            "tourism": {
+                                "keywords": [
+                                    "Location voiture Réunion",
+                                    "Hôtel Saint-Gilles",
+                                    "Randonnée Mafate",
+                                    "Volcan Piton de la Fournaise",
+                                    "Gîte Cilaos"
+                                ],
+                                "volumes": [
+                                    18000,
+                                    6500,
+                                    4200,
+                                    5500,
+                                    3100
+                                ],
+                                "advice": "Utilisez des photos haute qualité des paysages."
+                            },
+                            "restaurant": {
+                                "keywords": [
+                                    "Restaurant Saint-Denis",
+                                    "Carry poulet",
+                                    "Restaurant Saint-Pierre",
+                                    "Brunch Réunion",
+                                    "Manger plage"
+                                ],
+                                "volumes": [
+                                    5500,
+                                    2200,
+                                    4100,
+                                    1800,
+                                    2500
+                                ],
+                                "advice": "Encouragez les photos clients dans les avis."
+                            },
+                            "service": {
+                                "keywords": [
+                                    "Plombier 974",
+                                    "Garage Saint-Pierre",
+                                    "Coiffeur Saint-Denis",
+                                    "Climatisation Réunion",
+                                    "Formation Réunion"
+                                ],
+                                "volumes": [
+                                    1500,
+                                    1800,
+                                    2500,
+                                    2200,
+                                    1100
+                                ],
+                                "advice": "Répondez rapidement aux messages."
+                            },
+                            "retail": {
+                                "keywords": [
+                                    "Centre commercial Réunion",
+                                    "Magasin déco 974",
+                                    "Supermarché Saint-Paul",
+                                    "Soldes Réunion",
+                                    "Informatique 974"
+                                ],
+                                "volumes": [
+                                    6500,
+                                    2100,
+                                    4500,
+                                    3200,
+                                    1800
+                                ],
+                                "advice": "Communiquez sur les promotions locales."
+                            }
+                        }
+                    }
+                },
+                "audit": {
+                    "title": "Audit Express",
+                    "heroText": "Audit Express de Visibilité",
+                    "description": "Évaluez votre maturité digitale en quelques clics. Cette section interactive calcule un score de santé SEO basé sur les piliers fondamentaux de la visibilité locale (Google Business Profile, NAP, avis).",
+                    "checklist": [
+                        {
+                            "id": 1,
+                            "text": "Fiche Google revendiquée et validée",
+                            "weight": 20
+                        },
+                        {
+                            "id": 2,
+                            "text": "NAP (Nom, Adresse, Tél) identiques partout",
+                            "weight": 15
+                        },
+                        {
+                            "id": 3,
+                            "text": "Catégories principale et secondaires définies",
+                            "weight": 10
+                        },
+                        {
+                            "id": 4,
+                            "text": "Plus de 10 avis clients avec réponses",
+                            "weight": 15
+                        },
+                        {
+                            "id": 5,
+                            "text": "Photos récentes de l'établissement",
+                            "weight": 10
+                        },
+                        {
+                            "id": 6,
+                            "text": "Site web mobile-friendly (Responsive)",
+                            "weight": 15
+                        },
+                        {
+                            "id": 7,
+                            "text": "Page Contact avec Maps intégrée",
+                            "weight": 5
+                        },
+                        {
+                            "id": 8,
+                            "text": "Publication régulière (Google Posts)",
+                            "weight": 10
+                        }
+                    ],
+                    "feedbackMessages": {
+                        "low": "🚨 Priorité : Revendiquez votre fiche.",
+                        "medium": "⚠️ Progressez en ajoutant des photos et avis.",
+                        "good": "📈 Très bien ! Optimisez vos Google Posts.",
+                        "excellent": "🏆 Expert ! Vous dominez votre zone locale."
+                    }
+                }
+            }
+        }
+    }
+]

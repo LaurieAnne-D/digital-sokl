@@ -21,6 +21,11 @@ export default function StudioConfigurator() {
     const [isAiLoading, setIsAiLoading] = useState(false);
     const [aiError, setAiError] = useState(null);
     const [lastGeneratedName, setLastGeneratedName] = useState('');
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
 
     const generateAIContent = async (name) => {
         if (!name || name.length < 3) return;
@@ -153,7 +158,7 @@ export default function StudioConfigurator() {
                                         <button
                                             type="button"
                                             onClick={() => generateAIContent(config.name)}
-                                            disabled={isAiLoading || !config.name}
+                                            disabled={isMounted ? (isAiLoading || !config.name) : false}
                                             className="bg-ink/5 hover:bg-terracotta/20 border border-ink/20 hover:border-terracotta text-terracotta rounded px-3 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                             title="Générer slogan et description avec l'IA"
                                         >
